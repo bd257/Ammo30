@@ -1,1217 +1,714 @@
 
 <!DOCTYPE html>
 <html lang="bn">
-
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#203a43">
-
-<title>আম্মুর চাকরির অবসর দিনের কাউন্টডাউন</title>
-
-<link rel="icon" type="image/png" href="1.jpg">
-
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-<style>
-
-* {
-    box-sizing: border-box;
-}
-
-:root {
-    --bg1: #0f2027;
-    --bg2: #203a43;
-    --bg3: #2c5364;
-    --accent: #70b7a0;
-    --accent-light: #b6e4d5;
-    --card: rgba(255,255,255,.075);
-}
-
-html {
-    -webkit-text-size-adjust: 100%;
-}
-
-body {
-    margin: 0;
-    min-height: 100vh;
-    min-height: 100svh;
-    font-family: 'Hind Siliguri', sans-serif;
-    color: #fff;
-
-    background: linear-gradient(
-        135deg,
-        var(--bg1),
-        var(--bg2),
-        var(--bg3)
-    );
-
-    transition: background 1s ease;
-}
-
-.page {
-    width: min(100%, 850px);
-    margin: auto;
-
-    padding:
-        max(20px, env(safe-area-inset-top))
-        15px
-        max(30px, env(safe-area-inset-bottom));
-}
-
-/* ================= HERO ================= */
-
-.hero {
-    text-align: center;
-    padding: 12px 0 22px;
-}
-
-.badge {
-    display: inline-block;
-    padding: 5px 15px;
-    border-radius: 50px;
-
-    border: 1px solid rgba(255,255,255,.2);
-    background: rgba(255,255,255,.08);
-
-    font-size: 12px;
-    letter-spacing: 1px;
-}
-
-h1 {
-    margin: 13px 0 5px;
-    font-size: clamp(27px, 7vw, 43px);
-    line-height: 1.35;
-}
-
-.subtitle {
-    margin: 0;
-    color: #cbd7db;
-    font-size: 14px;
-}
-
-/* ================= COMMON CARD ================= */
-
-.card {
-    border: 1px solid rgba(255,255,255,.12);
-
-    background: var(--card);
-
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-
-    border-radius: 20px;
-
-    box-shadow: 0 12px 35px rgba(0,0,0,.2);
-
-    transition:
-        background 1s ease,
-        border-color 1s ease;
-}
-
-/* ================= COUNTDOWN ================= */
-
-.countdown-card {
-    padding: 25px 13px;
-    text-align: center;
-}
-
-.eyebrow {
-    margin: 0 0 7px;
-
-    color: var(--accent-light);
-
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 1px;
-}
-
-.countdown-card h2 {
-    margin: 0;
-
-    font-size: clamp(21px, 5.5vw, 29px);
-    line-height: 1.5;
-}
-
-.event-date {
-    margin: 7px 0 20px;
-
-    color: #d4dfe2;
-    font-size: 14px;
-}
-
-/* ================= TIMER ================= */
-
-.timer {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-
-    gap: 8px;
-
-    max-width: 570px;
-    margin: auto;
-}
-
-.time-box {
-    padding: 15px 4px 11px;
-
-    border-radius: 13px;
-
-    background: rgba(255,255,255,.1);
-}
-
-.time-box span {
-    display: block;
-
-    color: #fff;
-
-    font-size: clamp(24px, 8vw, 42px);
-    line-height: 1.2;
-    font-weight: 700;
-
-    font-variant-numeric: tabular-nums;
-}
-
-.time-box small {
-    display: block;
-    margin-top: 5px;
-
-    color: #cbd5d8;
-    font-size: 12px;
-}
-
-/* ================= SECTION ================= */
-
-.section {
-    margin-top: 18px;
-    padding: 20px 15px;
-}
-
-.section-title h2 {
-    margin: 0;
-    font-size: 22px;
-}
-
-.section-description {
-    margin: 7px 0 0;
-
-    color: #cbd7db;
-    font-size: 13px;
-    line-height: 1.8;
-}
-
-/* ================= FAREWELL ================= */
-
-.farewell {
-    text-align: center;
-    padding: 23px 17px;
-}
-
-.farewell-icon {
-    font-size: 38px;
-    margin-bottom: 8px;
-}
-
-.farewell h2 {
-    margin: 0 0 12px;
-
-    color: var(--accent-light);
-
-    font-size: 23px;
-}
-
-.farewell-message {
-    margin: 0;
-
-    color: #e0e8ea;
-
-    font-size: 14px;
-    line-height: 2;
-    text-align: justify;
-}
-
-.farewell-signature {
-    margin-top: 18px;
-
-    color: var(--accent-light);
-
-    font-size: 14px;
-    font-weight: 600;
-}
-
-/* ================= ISLAMIC QUOTE ================= */
-
-.quote-card {
-    padding: 22px 17px;
-    text-align: center;
-}
-
-.quote-icon {
-    font-size: 32px;
-    margin-bottom: 8px;
-}
-
-.quote-card h2 {
-    margin: 0 0 5px;
-    font-size: 21px;
-}
-
-.quote-subtitle {
-    margin: 0 0 17px;
-
-    color: #bdcdd1;
-    font-size: 12px;
-}
-
-.quote-text {
-    margin: 0;
-
-    color: #fff;
-
-    font-size: 17px;
-    line-height: 2;
-}
-
-.quote-reference {
-    margin: 14px 0 0;
-
-    color: var(--accent-light);
-
-    font-size: 13px;
-    font-weight: 600;
-}
-
-.quote-date {
-    margin-top: 12px;
-
-    color: #aebfc3;
-    font-size: 11px;
-}
-
-/* ================= DATE INFORMATION ================= */
-
-.info-box {
-    margin-top: 18px;
-    padding: 17px;
-
-    border-radius: 14px;
-
-    background: rgba(0,0,0,.13);
-
-    color: #c7d3d6;
-
-    font-size: 12px;
-    line-height: 2;
-    text-align: center;
-}
-
-/* ================= FOOTER ================= */
-
-footer {
-    margin-top: 25px;
-
-    color: #a4b2b6;
-
-    font-size: 11px;
-    text-align: center;
-    line-height: 1.9;
-}
-
-/* ================= RESPONSIVE ================= */
-
-@media (min-width: 600px) {
-
-    .page {
-        padding-left: 24px;
-        padding-right: 24px;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#253b53">
+  <title>অবসর গণনা | ২৪ ডিসেম্বর ২০৩০</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #526b87;
+      --secondary: #7890a8;
+      --accent: #dce7f1;
+      --text: #243447;
+      --muted: #65768a;
+      --glass: rgba(255, 255, 255, 0.72);
+      --border: rgba(255, 255, 255, 0.55);
+      --shadow: 0 12px 35px rgba(31, 51, 73, 0.12);
     }
 
-    .section {
-        padding: 24px;
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
     }
 
-    .countdown-card {
-        padding: 32px 20px 25px;
+    body {
+      min-height: 100vh;
+      padding: 25px 15px;
+      font-family: 'Hind Siliguri', sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 10% 10%, rgba(255,255,255,.85), transparent 30%),
+        linear-gradient(135deg, var(--accent), #f5f7fa);
+      transition: background 0.8s ease, color 0.5s ease;
     }
 
-    .farewell {
-        padding: 28px;
+    .container {
+      width: 100%;
+      max-width: 850px;
+      margin: auto;
     }
 
-}
+    .main-card {
+      padding: 30px;
+      border: 1px solid var(--border);
+      border-radius: 25px;
+      background: var(--glass);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      text-align: center;
+    }
 
-@media (max-width: 360px) {
+    .top-label {
+      display: inline-block;
+      padding: 7px 18px;
+      margin-bottom: 18px;
+      border-radius: 30px;
+      background: rgba(255,255,255,.55);
+      color: var(--primary);
+      font-size: 15px;
+      font-weight: 600;
+    }
 
-    .timer {
-        gap: 5px;
+    h1 {
+      color: var(--primary);
+      font-size: clamp(27px, 5vw, 40px);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 17px;
+      margin-bottom: 30px;
+    }
+
+    .countdown-title {
+      font-size: 21px;
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 25px;
     }
 
     .time-box {
-        padding: 12px 2px;
+      padding: 20px 8px;
+      border: 1px solid rgba(255,255,255,.7);
+      border-radius: 17px;
+      background: rgba(255,255,255,.58);
+      box-shadow: 0 5px 15px rgba(0,0,0,.04);
     }
 
-    .time-box small {
-        font-size: 10px;
+    .time-number {
+      display: block;
+      color: var(--primary);
+      font-size: clamp(28px, 6vw, 43px);
+      font-weight: 700;
+      line-height: 1.3;
+      font-variant-numeric: tabular-nums;
     }
 
-}
+    .time-label {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 15px;
+    }
 
-</style>
+    .message {
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.48);
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    .info-card {
+      margin-top: 20px;
+      padding: 22px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: var(--glass);
+      box-shadow: var(--shadow);
+      text-align: center;
+      backdrop-filter: blur(15px);
+    }
+
+    .info-card h2 {
+      margin-bottom: 8px;
+      color: var(--primary);
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .retirement-date {
+      color: var(--text);
+      font-size: 25px;
+      font-weight: 700;
+    }
+
+    .quote-card {
+      margin-top: 18px;
+      padding: 24px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: var(--glass);
+      box-shadow: var(--shadow);
+      text-align: center;
+      backdrop-filter: blur(15px);
+    }
+
+    .quote-card h2 {
+      margin-bottom: 15px;
+      color: var(--primary);
+      font-size: 21px;
+    }
+
+    .quote-text {
+      color: var(--text);
+      font-size: 19px;
+      line-height: 1.9;
+      font-weight: 500;
+    }
+
+    .quote-source {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* অবসরের দিনের বিশেষ শুভেচ্ছা */
+    .farewell-section {
+      display: none;
+      margin-top: 22px;
+      padding: 28px 22px;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      background: var(--glass);
+      box-shadow: var(--shadow);
+      text-align: center;
+      animation: appear 1s ease;
+    }
+
+    .farewell-section h2 {
+      color: var(--primary);
+      font-size: 25px;
+      margin-bottom: 15px;
+    }
+
+    .farewell-section p {
+      color: var(--text);
+      font-size: 18px;
+      line-height: 2;
+      text-align: justify;
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    footer {
+      margin-top: 25px;
+      padding: 15px 10px;
+      color: var(--muted);
+      font-size: 14px;
+      text-align: center;
+      line-height: 2;
+    }
+
+    footer .today-date {
+      display: block;
+      color: var(--primary);
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    /* ছোট স্ক্রিন */
+    @media (max-width: 550px) {
+      body {
+        padding: 15px 10px;
+      }
+
+      .main-card {
+        padding: 23px 15px;
+      }
+
+      .countdown {
+        gap: 8px;
+      }
+
+      .time-box {
+        padding: 15px 4px;
+      }
+
+      .time-label {
+        font-size: 13px;
+      }
+
+      .quote-text {
+        font-size: 17px;
+      }
+
+      .farewell-section p {
+        font-size: 16px;
+      }
+    }
+
+    @media (max-width: 350px) {
+      .countdown {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
 </head>
 
 <body>
+  <div class="container">
 
-<main class="page">
+    <main class="main-card">
+      <div class="top-label">একটি নতুন অধ্যায়ের অপেক্ষায়</div>
 
-    <!-- ================= HEADER ================= -->
+      <h1>অবসর জীবনের কাউন্টডাউন</h1>
+      <p class="subtitle">দীর্ঘ কর্মজীবনের সমাপ্তির পথে সময়ের হিসাব</p>
 
-    <header class="hero">
+      <div class="countdown-title" id="countdownHeading">
+        অবসর গ্রহণের বাকি সময়
+      </div>
 
-        <div class="badge">
-            একটি নতুন জীবনের অপেক্ষায়
+      <div class="countdown" id="countdown">
+        <div class="time-box">
+          <span class="time-number" id="days">০০০০</span>
+          <span class="time-label">দিন</span>
         </div>
 
-        <h1>
-            অবসর জীবনের কাউন্টডাউন
-        </h1>
-
-        <p class="subtitle">
-            দীর্ঘ কর্মজীবনের শেষে নতুন এক অধ্যায়ের সূচনা
-        </p>
-
-    </header>
-
-
-    <!-- ================= MAIN COUNTDOWN ================= -->
-
-    <section class="card countdown-card">
-
-        <p class="eyebrow" id="countdownLabel">
-            অবসর গ্রহণের বাকি সময়
-        </p>
-
-        <h2 id="countdownTitle">
-            আপনার অবসর গ্রহণের দিন
-        </h2>
-
-        <p class="event-date" id="retirementDate">
-            ২৪ ডিসেম্বর ২০৩০, মঙ্গলবার
-        </p>
-
-        <div class="timer" id="timer">
-
-            <div class="time-box">
-                <span id="days">০০</span>
-                <small>দিন</small>
-            </div>
-
-            <div class="time-box">
-                <span id="hours">০০</span>
-                <small>ঘণ্টা</small>
-            </div>
-
-            <div class="time-box">
-                <span id="minutes">০০</span>
-                <small>মিনিট</small>
-            </div>
-
-            <div class="time-box">
-                <span id="seconds">০০</span>
-                <small>সেকেন্ড</small>
-            </div>
-
+        <div class="time-box">
+          <span class="time-number" id="hours">০০</span>
+          <span class="time-label">ঘণ্টা</span>
         </div>
 
+        <div class="time-box">
+          <span class="time-number" id="minutes">০০</span>
+          <span class="time-label">মিনিট</span>
+        </div>
+
+        <div class="time-box">
+          <span class="time-number" id="seconds">০০</span>
+          <span class="time-label">সেকেন্ড</span>
+        </div>
+      </div>
+
+      <div class="message" id="countdownMessage">
+        প্রতিটি দিনই জীবনের এক একটি মূল্যবান অধ্যায়।
+        সুন্দর আগামীর প্রত্যাশায় এগিয়ে চলুক সময়।
+      </div>
+    </main>
+
+    <!-- অবসরের তারিখ: শুধু তারিখ -->
+    <section class="info-card">
+      <h2>অবসর গ্রহণের তারিখ</h2>
+      <div class="retirement-date">২৪ ডিসেম্বর ২০৩০</div>
     </section>
 
-
-    <!-- ================= FAREWELL MESSAGE ================= -->
-
-    <section class="card section farewell">
-
-        <div class="farewell-icon">
-            🌿
-        </div>
-
-        <h2 id="farewellTitle">
-            একটি গৌরবময় কর্মজীবনের অপেক্ষায়
-        </h2>
-
-        <p class="farewell-message" id="farewellMessage">
-
-            বছরের পর বছর দায়িত্ব, নিষ্ঠা, সততা ও আন্তরিকতার
-            সঙ্গে কর্মক্ষেত্রে আপনার অবদান সত্যিই প্রশংসনীয়।
-
-            আপনার সময়, শ্রম, অভিজ্ঞতা এবং দায়িত্বশীলতা
-            কর্মজীবনের প্রতিটি অধ্যায়কে সমৃদ্ধ করেছে।
-
-            আপনার কাজের মধ্য দিয়ে তৈরি হয়েছে অসংখ্য স্মৃতি,
-            অর্জিত হয়েছে মানুষের আস্থা ও ভালোবাসা।
-
-            কর্মজীবনের প্রতিটি দিন হয়তো একদিন শেষ হয়,
-            কিন্তু সততা ও ভালো কাজের অবদান কখনো হারিয়ে যায় না।
-
-            আপনার আগামীর দিনগুলো হোক সুস্থতা, শান্তি,
-            আনন্দ এবং পরিবারের ভালোবাসায় পরিপূর্ণ।
-
-        </p>
-
-        <div class="farewell-signature" id="farewellSignature">
-            আপনার সুন্দর অবসর জীবনের প্রত্যাশায়।
-        </div>
-
+    <!-- প্রতিদিনের ইসলামিক বাণী -->
+    <section class="quote-card">
+      <h2>আজকের ইসলামিক বাণী</h2>
+      <p class="quote-text" id="quoteText">
+        বাণী লোড হচ্ছে...
+      </p>
+      <p class="quote-source" id="quoteSource"></p>
     </section>
 
+    <!-- শুধু ২৪ ডিসেম্বর ২০৩০ তারিখে দেখাবে -->
+    <section class="farewell-section" id="farewellSection">
+      <h2>একটি গৌরবময় কর্মজীবনের অপেক্ষায়</h2>
 
-    <!-- ================= DAILY ISLAMIC QUOTE ================= -->
-
-    <section class="card section quote-card">
-
-        <div class="quote-icon">
-            ☪
-        </div>
-
-        <h2>
-            আজকের ইসলামিক বাণী
-        </h2>
-
-        <p class="quote-subtitle">
-            প্রতিদিনের জন্য কুরআনের আয়াত ও হাদিসের শিক্ষা
-        </p>
-
-        <p class="quote-text" id="quoteText">
-            আজকের বাণী প্রস্তুত হচ্ছে...
-        </p>
-
-        <p class="quote-reference" id="quoteReference"></p>
-
-        <p class="quote-date" id="quoteDate"></p>
-
-    </section>
-
-
-    <!-- ================= DATE INFORMATION ================= -->
-
-    <section class="card section">
-
-        <div class="section-title">
-            <h2>অবসরের বিশেষ দিন</h2>
-        </div>
-
-        <p class="section-description">
-
-            <strong style="color:var(--accent-light)">
-                ২৪ ডিসেম্বর ২০৩০
-            </strong>
-
-            <br>
-
-            এই দিনটি আপনার দীর্ঘ কর্মজীবনের একটি স্মরণীয়
-            অধ্যায়কে পূর্ণতা দেবে। দায়িত্বের ব্যস্ততা পেরিয়ে
-            শুরু হবে নিজের জন্য, পরিবারের জন্য এবং
-            প্রিয়জনদের সঙ্গে সময় কাটানোর নতুন সুযোগ।
-
-        </p>
-
-    </section>
-
-
-    <!-- ================= INFORMATION ================= -->
-
-    <div class="info-box">
-
-        প্রতিটি দিন নতুন সম্ভাবনা নিয়ে আসে।
-
-        <br>
-
-        আপনার কর্মজীবনের সততা, নিষ্ঠা ও অবদান
-        চিরকাল শ্রদ্ধার সঙ্গে স্মরণীয় হয়ে থাকুক।
-
-        <br>
-
-        <strong>
-            সকল সময় আল্লাহর রহমত ও বরকত কামনা করি।
-        </strong>
+      <p>
+        দীর্ঘ কর্মজীবনের প্রতিটি দিন ছিল দায়িত্ব, নিষ্ঠা, সততা ও
+        মানুষের প্রতি অঙ্গীকারের এক অনন্য অধ্যায়। কর্মক্ষেত্রে আপনার
+        আন্তরিকতা, পরিশ্রম, বিনয়, ভদ্রতা এবং সততার পরিচয় যাঁরা পেয়েছেন,
+        তাঁদের হৃদয়ে আপনার অবদান চিরস্মরণীয় হয়ে থাকবে।
 
         <br><br>
 
-        <span id="todayDate"></span>
+        আজ আপনার কর্মজীবনের শেষ কর্মদিবস। একটি দায়িত্বপূর্ণ অধ্যায়ের
+        পরিসমাপ্তি ঘটলেও আপনার অর্জন, স্মৃতি ও মানুষের ভালোবাসা
+        কখনো শেষ হবে না।
 
-    </div>
+        <br><br>
 
+        আপনার অবসর জীবন হোক সুস্থতা, প্রশান্তি, আনন্দ ও অফুরন্ত
+        ভালোবাসায় পরিপূর্ণ। পরিবার-পরিজন ও প্রিয়জনদের সঙ্গে কাটুক
+        প্রতিটি দিন সুন্দর ও অর্থবহ।
 
-    <!-- ================= FOOTER ================= -->
+        <br><br>
+
+        কর্মজীবনে আপনার অবদান ও নিষ্ঠার জন্য রইল আন্তরিক শ্রদ্ধা,
+        কৃতজ্ঞতা এবং অভিনন্দন। আপনার আগামী দিনগুলো হোক আরও সুন্দর।
+
+        <br><br>
+
+        <strong>শুভ অবসর গ্রহণ। আপনার জন্য রইল আন্তরিক দোয়া ও শুভকামনা।</strong>
+      </p>
+    </section>
 
     <footer>
-
-        © ২০৩০ | অবসর জীবনের কাউন্টডাউন
-
-        <br>
-
-        ভালো কাজের স্মৃতি কখনো অবসর নেয় না।
-
-        <br>
-
-        Website Designed & Developed by SOUAD
-
+      <span class="today-date" id="todayDate"></span>
+      <span>শুভকামনায় তৈরি একটি স্মৃতিময় আয়োজন</span>
     </footer>
 
-</main>
+  </div>
 
-
-<script>
-
-/* =====================================================
-   TIMEZONE
-   ===================================================== */
-
-const TIME_ZONE = "Asia/Dhaka";
-
-
-/* =====================================================
-   RETIREMENT DATE
-   ===================================================== */
-
-// বাংলাদেশ সময় অনুযায়ী ২৪ ডিসেম্বর ২০৩০,
-// রাত ১২টা থেকে কাউন্টডাউন শেষ হবে।
-
-const RETIREMENT_DATE =
-    new Date("2030-12-24T00:00:00+06:00");
-
-
-/* =====================================================
-   BANGLA NUMBER CONVERSION
-   ===================================================== */
-
-function toBanglaNumber(number) {
-
-    const digits = "০১২৩৪৫৬৭৮৯";
-
-    return String(number).replace(
-        /\d/g,
-        digit => digits[Number(digit)]
-    );
-
-}
-
-
-/* =====================================================
-   DAILY COLOUR THEMES
-   ===================================================== */
-
-// সপ্তাহের প্রতিটি দিনের জন্য আলাদা মার্জিত রঙ।
-
-const themes = {
-
-    Sunday: {
-        bg1: "#16243b",
-        bg2: "#263e60",
-        bg3: "#365b7b",
-        accent: "#91b9df",
-        light: "#c5def5"
-    },
-
-    Monday: {
-        bg1: "#29251f",
-        bg2: "#51412f",
-        bg3: "#796047",
-        accent: "#e0bd88",
-        light: "#f2dcb6"
-    },
-
-    Tuesday: {
-        bg1: "#192d3d",
-        bg2: "#29485a",
-        bg3: "#396679",
-        accent: "#83b9c8",
-        light: "#bce0e8"
-    },
-
-    Wednesday: {
-        bg1: "#282238",
-        bg2: "#443755",
-        bg3: "#5e4d70",
-        accent: "#c0a6d8",
-        light: "#e0d0ed"
-    },
-
-    Thursday: {
-        bg1: "#173531",
-        bg2: "#24564b",
-        bg3: "#367366",
-        accent: "#83c8a9",
-        light: "#bce8d0"
-    },
-
-    Friday: {
-        bg1: "#351d25",
-        bg2: "#642c38",
-        bg3: "#87404b",
-        accent: "#e79b9b",
-        light: "#ffd0d0"
-    },
-
-    Saturday: {
-        bg1: "#142d25",
-        bg2: "#20513a",
-        bg3: "#33734d",
-        accent: "#88c99a",
-        light: "#c3edcb"
+  <script>
+    // বাংলা সংখ্যায় রূপান্তর
+    function toBanglaNumber(number) {
+      const digits = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+      return String(number).replace(/[0-9]/g, digit => digits[digit]);
     }
 
-};
+    // স্থানীয় তারিখ YYYY-MM-DD
+    function getLocalDateKey() {
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = String(now.getMonth() + 1).padStart(2, '0');
+      const day = String(now.getDate()).padStart(2, '0');
 
+      return `${year}-${month}-${day}`;
+    }
 
-/* =====================================================
-   APPLY DAILY COLOUR
-   ===================================================== */
+    // সপ্তাহের দিন অনুযায়ী রঙের থিম
+    const themes = {
+      0: {
+        primary: '#416b91',
+        secondary: '#789bb9',
+        accent: '#dce9f5'
+      },
+      1: {
+        primary: '#80634f',
+        secondary: '#a88b73',
+        accent: '#eee4dc'
+      },
+      2: {
+        primary: '#536d83',
+        secondary: '#8299ad',
+        accent: '#e0e8ee'
+      },
+      3: {
+        primary: '#78618c',
+        secondary: '#a18bb5',
+        accent: '#eae2f0'
+      },
+      4: {
+        primary: '#387b78',
+        secondary: '#78a6a0',
+        accent: '#dcece9'
+      },
+      5: {
+        primary: '#b33b43',
+        secondary: '#d47a7f',
+        accent: '#f7e1e3'
+      },
+      6: {
+        primary: '#34804e',
+        secondary: '#75aa82',
+        accent: '#e0f0e3'
+      }
+    };
 
-function updateDailyTheme() {
+    function applyDailyTheme() {
+      const day = new Date().getDay();
+      const theme = themes[day];
 
-    const weekday = new Intl.DateTimeFormat(
-        "en-US",
-        {
-            weekday: "long",
-            timeZone: TIME_ZONE
-        }
-    ).format(new Date());
+      document.documentElement.style.setProperty('--primary', theme.primary);
+      document.documentElement.style.setProperty('--secondary', theme.secondary);
+      document.documentElement.style.setProperty('--accent', theme.accent);
+    }
 
-    const theme = themes[weekday];
+    // অবসরের দিন: ২৪ ডিসেম্বর ২০৩০
+    const retirementDate = new Date('2030-12-24T00:00:00+06:00');
 
-    if (!theme) return;
+    function updateCountdown() {
+      const now = new Date();
+      const difference = retirementDate.getTime() - now.getTime();
 
-    document.documentElement.style.setProperty(
-        "--bg1", theme.bg1
-    );
+      const farewellSection = document.getElementById('farewellSection');
+      const countdownHeading = document.getElementById('countdownHeading');
+      const countdownMessage = document.getElementById('countdownMessage');
 
-    document.documentElement.style.setProperty(
-        "--bg2", theme.bg2
-    );
+      // কেবল ২৪ ডিসেম্বর ২০৩০ তারিখে বিদায়ী শুভেচ্ছা দেখাবে
+      const today = getLocalDateKey();
+      const isRetirementDay = today === '2030-12-24';
 
-    document.documentElement.style.setProperty(
-        "--bg3", theme.bg3
-    );
+      farewellSection.style.display = isRetirementDay ? 'block' : 'none';
 
-    document.documentElement.style.setProperty(
-        "--accent", theme.accent
-    );
+      if (isRetirementDay) {
+        countdownHeading.textContent = 'আজ আপনার শেষ কর্মদিবস';
+        countdownMessage.textContent =
+          'আজ একটি গৌরবময় কর্মজীবনের শেষ দিন। শুভ অবসর গ্রহণ!';
+      } else if (difference <= 0) {
+        countdownHeading.textContent = 'অবসর গ্রহণের দিন অতিক্রান্ত';
+        countdownMessage.textContent =
+          'আপনার অবসর জীবনের প্রতিটি দিন সুন্দর ও আনন্দময় হোক।';
+      } else {
+        countdownHeading.textContent = 'অবসর গ্রহণের বাকি সময়';
+        countdownMessage.textContent =
+          'প্রতিটি দিনই জীবনের এক একটি মূল্যবান অধ্যায়। সুন্দর আগামীর প্রত্যাশায় এগিয়ে চলুক সময়।';
+      }
 
-    document.documentElement.style.setProperty(
-        "--accent-light", theme.light
-    );
-
-}
-
-
-/* =====================================================
-   DATE FORMAT
-   ===================================================== */
-
-function formatBanglaDate(date) {
-
-    return new Intl.DateTimeFormat(
-        "bn-BD",
-        {
-            weekday: "long",
-            day: "numeric",
-            month: "long",
-            year: "numeric",
-            timeZone: TIME_ZONE
-        }
-    ).format(date);
-
-}
-
-
-/* =====================================================
-   COUNTDOWN
-   ===================================================== */
-
-function updateCountdown() {
-
-    const now = new Date();
-
-    const difference =
-        RETIREMENT_DATE.getTime() - now.getTime();
-
-    const targetDay = new Intl.DateTimeFormat(
-        "en-CA",
-        {
-            timeZone: TIME_ZONE,
-            year: "numeric",
-            month: "2-digit",
-            day: "2-digit"
-        }
-    ).format(now);
-
-    const retirementDay = "2030-12-24";
-
-    const timer = document.getElementById("timer");
-
-    const countdownTitle =
-        document.getElementById("countdownTitle");
-
-    const countdownLabel =
-        document.getElementById("countdownLabel");
-
-    const farewellTitle =
-        document.getElementById("farewellTitle");
-
-    const farewellMessage =
-        document.getElementById("farewellMessage");
-
-    const farewellSignature =
-        document.getElementById("farewellSignature");
-
-
-    // অবসরের দিন এসে গেলে
-
-    if (targetDay === retirementDay) {
-
-        countdownLabel.textContent =
-            "আজ আপনার জীবনের এক স্মরণীয় দিন";
-
-        countdownTitle.textContent =
-            "আজ আপনার শেষ কর্মদিবস!";
-
-        timer.innerHTML = `
-
-            <div class="time-box"
-                 style="grid-column:1/-1">
-
-                <span>✓</span>
-
-                <small>
-                    শুভ অবসর গ্রহণের দিন
-                </small>
-
-            </div>
-
-        `;
-
-        farewellTitle.textContent =
-            "আপনার শেষ কর্মদিবসে আন্তরিক শুভেচ্ছা";
-
-        farewellMessage.textContent =
-
-            "আজ আপনার দীর্ঘ কর্মজীবনের শেষ কর্মদিবস। " +
-            "বছরের পর বছর সততা, নিষ্ঠা, দায়িত্ববোধ ও " +
-            "আন্তরিকতার সঙ্গে আপনি যে অবদান রেখেছেন, " +
-            "তা সত্যিই সম্মান ও কৃতজ্ঞতার দাবিদার। " +
-
-            "আপনার অভিজ্ঞতা, পরিশ্রম এবং দায়িত্বশীলতা " +
-            "কর্মক্ষেত্রে রেখে গেছে এক মূল্যবান দৃষ্টান্ত। " +
-            "আপনার সঙ্গে কাজ করা মানুষদের স্মৃতিতে " +
-            "আপনার ভালো ব্যবহার ও অবদান দীর্ঘদিন বেঁচে থাকবে। " +
-
-            "আজ দায়িত্বের আনুষ্ঠানিক সমাপ্তি হলেও " +
-            "আপনার অর্জন ও সুন্দর কাজের স্মৃতি কখনো শেষ হবে না। " +
-
-            "আল্লাহ আপনার অবসর জীবনকে সুস্বাস্থ্য, " +
-            "শান্তি, সুখ, নেক আমল ও অফুরন্ত বরকতে " +
-            "পরিপূর্ণ করে দিন। আমিন।";
-
-        farewellSignature.textContent =
-            "আপনার প্রতি রইল গভীর শ্রদ্ধা, কৃতজ্ঞতা ও আন্তরিক ভালোবাসা।";
-
+      if (difference <= 0) {
+        document.getElementById('days').textContent = '০০০০';
+        document.getElementById('hours').textContent = '০০';
+        document.getElementById('minutes').textContent = '০০';
+        document.getElementById('seconds').textContent = '০০';
         return;
+      }
 
-    }
+      const totalSeconds = Math.floor(difference / 1000);
 
+      const days = Math.floor(totalSeconds / (60 * 60 * 24));
+      const hours = Math.floor((totalSeconds % (60 * 60 * 24)) / (60 * 60));
+      const minutes = Math.floor((totalSeconds % (60 * 60)) / 60);
+      const seconds = totalSeconds % 60;
 
-    // অবসরের দিন পার হয়ে গেলে
-
-    if (difference <= 0) {
-
-        countdownLabel.textContent =
-            "একটি নতুন জীবনের সূচনা";
-
-        countdownTitle.textContent =
-            "শুভ অবসর জীবন!";
-
-        timer.innerHTML = `
-
-            <div class="time-box"
-                 style="grid-column:1/-1">
-
-                <span>✓</span>
-
-                <small>
-                    আপনার অবসর জীবন শুরু হয়েছে
-                </small>
-
-            </div>
-
-        `;
-
-        return;
-
-    }
-
-
-    // স্বাভাবিক কাউন্টডাউন
-
-    const totalSeconds =
-        Math.floor(difference / 1000);
-
-    const days =
-        Math.floor(totalSeconds / 86400);
-
-    const hours =
-        Math.floor((totalSeconds % 86400) / 3600);
-
-    const minutes =
-        Math.floor((totalSeconds % 3600) / 60);
-
-    const seconds =
-        totalSeconds % 60;
-
-
-    document.getElementById("days").textContent =
+      document.getElementById('days').textContent =
         toBanglaNumber(days);
 
-    document.getElementById("hours").textContent =
-        toBanglaNumber(String(hours).padStart(2, "0"));
+      document.getElementById('hours').textContent =
+        toBanglaNumber(String(hours).padStart(2, '0'));
 
-    document.getElementById("minutes").textContent =
-        toBanglaNumber(String(minutes).padStart(2, "0"));
+      document.getElementById('minutes').textContent =
+        toBanglaNumber(String(minutes).padStart(2, '0'));
 
-    document.getElementById("seconds").textContent =
-        toBanglaNumber(String(seconds).padStart(2, "0"));
-
-}
-
-
-/* =====================================================
-   DAILY ISLAMIC QUOTES
-   ===================================================== */
-
-// বাংলা অর্থগুলো ভাবানুবাদ।
-// প্রতিটি বাণীর সঙ্গে মূল উৎসের রেফারেন্স দেওয়া হয়েছে।
-
-const islamicQuotes = [
-
-    {
-        id: "q1",
-        type: "কুরআনের আয়াত",
-        text: "নিশ্চয়ই কষ্টের সাথেই রয়েছে স্বস্তি।",
-        reference: "সূরা আশ-শারহ, ৯৪:৬"
-    },
-
-    {
-        id: "q2",
-        type: "কুরআনের আয়াত",
-        text: "আল্লাহর রহমত থেকে নিরাশ হয়ো না। নিশ্চয়ই আল্লাহ সমস্ত গুনাহ ক্ষমা করেন।",
-        reference: "সূরা আয-যুমার, ৩৯:৫৩"
-    },
-
-    {
-        id: "q3",
-        type: "কুরআনের আয়াত",
-        text: "যে আল্লাহর ওপর ভরসা করে, তার জন্য আল্লাহই যথেষ্ট।",
-        reference: "সূরা আত-তালাক, ৬৫:৩"
-    },
-
-    {
-        id: "q4",
-        type: "কুরআনের আয়াত",
-        text: "আল্লাহ কোনো ব্যক্তির ওপর তার সাধ্যের বাইরে দায়িত্ব চাপিয়ে দেন না।",
-        reference: "সূরা আল-বাকারা, ২:২৮৬"
-    },
-
-    {
-        id: "q5",
-        type: "কুরআনের আয়াত",
-        text: "যে সৎকর্ম করে, সে পুরুষ হোক বা নারী, আর সে মুমিন হলে আমি তাকে পবিত্র জীবন দান করব।",
-        reference: "সূরা আন-নাহল, ১৬:৯৭"
-    },
-
-    {
-        id: "q6",
-        type: "কুরআনের আয়াত",
-        text: "তোমরা দুনিয়ায় কল্যাণ অন্বেষণ করো এবং আখিরাতের কল্যাণও কামনা করো।",
-        reference: "সূরা আল-কাসাস, ২৮:৭৭"
-    },
-
-    {
-        id: "q7",
-        type: "কুরআনের আয়াত",
-        text: "তোমরা ধৈর্য ধারণ করো। নিশ্চয়ই আল্লাহ ধৈর্যশীলদের সঙ্গে আছেন।",
-        reference: "সূরা আল-আনফাল, ৮:৪৬"
-    },
-
-    {
-        id: "q8",
-        type: "কুরআনের আয়াত",
-        text: "যে আল্লাহকে ভয় করে, আল্লাহ তার জন্য উত্তরণের পথ করে দেন।",
-        reference: "সূরা আত-তালাক, ৬৫:২"
-    },
-
-    {
-        id: "h1",
-        type: "হাদিস",
-        text: "তোমাদের মধ্যে সেই ব্যক্তি উত্তম, যে মানুষের জন্য সবচেয়ে বেশি উপকারী।",
-        reference: "আল-মু'জামুল আওসাত, তাবারানি, ৫৭৮৭। বর্ণনার মান নিয়ে আলেমদের মধ্যে আলোচনা রয়েছে।"
-    },
-
-    {
-        id: "h2",
-        type: "হাদিস",
-        text: "যে ব্যক্তি আল্লাহ ও আখিরাতের প্রতি বিশ্বাস রাখে, সে যেন ভালো কথা বলে অথবা নীরব থাকে।",
-        reference: "সহিহ বুখারি, ৬০১৮; সহিহ মুসলিম, ৪৭"
-    },
-
-    {
-        id: "h3",
-        type: "হাদিস",
-        text: "আল্লাহর কাছে সবচেয়ে প্রিয় আমল হলো সেই আমল, যা নিয়মিত করা হয়, যদিও তা অল্প হয়।",
-        reference: "সহিহ বুখারি, ৬৪৬৪; সহিহ মুসলিম, ৭৮৩"
-    },
-
-    {
-        id: "h4",
-        type: "হাদিস",
-        text: "প্রকৃত ধনী সে নয়, যার সম্পদ বেশি; বরং প্রকৃত ধনী হলো অন্তরের ধনী।",
-        reference: "সহিহ বুখারি, ৬৪৪৬; সহিহ মুসলিম, ১০৫১"
-    },
-
-    {
-        id: "h5",
-        type: "হাদিস",
-        text: "যে ব্যক্তি কোনো মুমিনের দুনিয়ার একটি কষ্ট দূর করে, আল্লাহ কিয়ামতের দিন তার একটি কষ্ট দূর করবেন।",
-        reference: "সহিহ মুসলিম, ২৬৯৯"
-    },
-
-    {
-        id: "h6",
-        type: "হাদিস",
-        text: "মুমিনদের পারস্পরিক ভালোবাসা ও দয়ার দৃষ্টান্ত একটি দেহের মতো।",
-        reference: "সহিহ মুসলিম, ২৫৮৬"
-    },
-
-    {
-        id: "h7",
-        type: "হাদিস",
-        text: "তোমার ভাইয়ের মুখের হাসিও একটি সদকা।",
-        reference: "জামে আত-তিরমিজি, ১৯৫৬"
+      document.getElementById('seconds').textContent =
+        toBanglaNumber(String(seconds).padStart(2, '0'));
     }
 
-];
+    // ইসলামিক বাণীর তালিকা
+    const quotes = [
+      {
+        text: 'নিশ্চয়ই কষ্টের সাথে স্বস্তি রয়েছে।',
+        source: 'পবিত্র কুরআন, সূরা আল-ইনশিরাহ: ৬'
+      },
+      {
+        text: 'আল্লাহ ধৈর্যশীলদের সঙ্গে আছেন।',
+        source: 'পবিত্র কুরআন, সূরা আল-বাকারা: ১৫৩'
+      },
+      {
+        text: 'তোমরা কৃতজ্ঞ হলে আমি অবশ্যই তোমাদের আরও বাড়িয়ে দেব।',
+        source: 'পবিত্র কুরআন, সূরা ইবরাহিম: ৭'
+      },
+      {
+        text: 'আল্লাহর রহমত থেকে নিরাশ হয়ো না।',
+        source: 'পবিত্র কুরআন, সূরা আয-যুমার: ৫৩'
+      },
+      {
+        text: 'নিশ্চয়ই আল্লাহ সৎকর্মশীলদের ভালোবাসেন।',
+        source: 'পবিত্র কুরআন, সূরা আল-বাকারা: ১৯৫'
+      },
+      {
+        text: 'যে আল্লাহর ওপর ভরসা করে, তার জন্য আল্লাহই যথেষ্ট।',
+        source: 'পবিত্র কুরআন, সূরা আত-তালাক: ৩'
+      },
+      {
+        text: 'আল্লাহর স্মরণেই অন্তরসমূহ প্রশান্তি লাভ করে।',
+        source: 'পবিত্র কুরআন, সূরা আর-রাদ: ২৮'
+      },
+      {
+        text: 'তোমরা উত্তম কাজ করো; নিশ্চয়ই আল্লাহ উত্তম কাজকারীদের ভালোবাসেন।',
+        source: 'পবিত্র কুরআন, সূরা আল-বাকারা: ১৯৫'
+      },
+      {
+        text: 'যে মানুষের প্রতি কৃতজ্ঞ নয়, সে আল্লাহর প্রতিও কৃতজ্ঞ নয়।',
+        source: 'সুনান আবু দাউদ, হাদিস ৪৮১১'
+      },
+      {
+        text: 'তোমাদের মধ্যে সেই ব্যক্তি উত্তম, যার চরিত্র সবচেয়ে সুন্দর।',
+        source: 'সহিহ বুখারি, হাদিস ৬০৩৫'
+      },
+      {
+        text: 'সহজ করো, কঠিন করো না; সুসংবাদ দাও, বিমুখ করো না।',
+        source: 'সহিহ বুখারি, হাদিস ৬৯'
+      },
+      {
+        text: 'প্রকৃত ধনী সে নয় যার সম্পদ বেশি; বরং প্রকৃত ধনী সে, যার অন্তর অভাবমুক্ত।',
+        source: 'সহিহ বুখারি, হাদিস ৬৪৪৬'
+      },
+      {
+        text: 'যে দয়া করে না, তার প্রতি দয়া করা হয় না।',
+        source: 'সহিহ বুখারি, হাদিস ৫৯৯৭'
+      },
+      {
+        text: 'তোমাদের প্রত্যেকেই দায়িত্বশীল এবং প্রত্যেককে তার দায়িত্ব সম্পর্কে জিজ্ঞাসা করা হবে।',
+        source: 'সহিহ বুখারি, হাদিস ৭১৩৮'
+      },
+      {
+        text: 'ভালো কথা বলাও সদকা।',
+        source: 'সহিহ বুখারি, হাদিস ২৯৮৯'
+      }
+    ];
 
+    const QUOTE_STORAGE_KEY = 'retirementDailyQuote';
+    const USED_QUOTES_KEY = 'retirementUsedQuotes';
 
-/* =====================================================
-   DAILY QUOTE STORAGE
-   ===================================================== */
+    // ২৪ ডিসেম্বর ২০২৬ পর্যন্ত নতুন বাণী নির্বাচন হবে
+    const QUOTE_END_DATE = '2026-12-24';
 
-// ব্যবহৃত বাণীর তালিকা ব্রাউজারের localStorage-এ থাকবে।
-// একই দিনে পেজ রিফ্রেশ হলেও বাণী পরিবর্তন হবে না।
-// সব বাণী শেষ হলে তালিকা নতুন করে শুরু হবে।
+    function getDailyQuote() {
+      const today = getLocalDateKey();
 
-function getLocalDateKey() {
+      let savedData = null;
+      let usedQuotes = [];
 
-    return new Intl.DateTimeFormat(
-        "en-CA",
-        {
-            timeZone: TIME_ZONE,
-            year: "numeric",
-            month: "2-digit",
-            day: "2-digit"
-        }
-    ).format(new Date());
-
-}
-
-
-function getDailyQuote() {
-
-    const today = getLocalDateKey();
-
-    let usedQuotes = [];
-
-    let savedToday = null;
-
-    try {
+      try {
+        savedData = JSON.parse(
+          localStorage.getItem(QUOTE_STORAGE_KEY)
+        );
 
         usedQuotes = JSON.parse(
-            localStorage.getItem("retirementUsedQuotes") || "[]"
-        );
-
-        savedToday =
-            localStorage.getItem("retirementDailyQuote");
-
-    }
-
-    catch (error) {
-
+          localStorage.getItem(USED_QUOTES_KEY)
+        ) || [];
+      } catch (error) {
+        savedData = null;
         usedQuotes = [];
-        savedToday = null;
+      }
 
-    }
+      // একই দিনে পৃষ্ঠা রিফ্রেশ হলেও একই বাণী থাকবে
+      if (savedData && savedData.date === today) {
+        return savedData.quote;
+      }
 
+      // নির্ধারিত শেষ তারিখের পর নতুন বাণী নির্বাচন নয়
+      if (today > QUOTE_END_DATE) {
+        return savedData ? savedData.quote : quotes[0];
+      }
 
-    // আজকের বাণী আগে থেকেই নির্ধারিত থাকলে সেটিই দেখাবে।
-
-    if (savedToday) {
-
-        const existing = islamicQuotes.find(
-            quote => quote.id === savedToday
-        );
-
-        if (existing) return existing;
-
-    }
-
-
-    // আগে ব্যবহৃত হয়নি এমন বাণী নির্বাচন।
-
-    let availableQuotes = islamicQuotes.filter(
-        quote => !usedQuotes.includes(quote.id)
-    );
-
-
-    // সব বাণী শেষ হলে আবার নতুন চক্র শুরু।
-
-    if (availableQuotes.length === 0) {
-
+      // ব্যবহৃত বাণীর তালিকা থেকে নতুন বাণী নির্বাচন
+      if (usedQuotes.length >= quotes.length) {
         usedQuotes = [];
+      }
 
-        availableQuotes = [...islamicQuotes];
+      const availableIndexes = quotes
+        .map((quote, index) => index)
+        .filter(index => !usedQuotes.includes(index));
 
-    }
+      const randomPosition = Math.floor(
+        Math.random() * availableIndexes.length
+      );
 
+      const selectedIndex = availableIndexes[randomPosition];
+      const selectedQuote = quotes[selectedIndex];
 
-    // দৈবচয়নে একটি বাণী নির্বাচন।
+      usedQuotes.push(selectedIndex);
 
-    const randomIndex = Math.floor(
-        Math.random() * availableQuotes.length
-    );
-
-    const selected =
-        availableQuotes[randomIndex];
-
-
-    usedQuotes.push(selected.id);
-
-
-    try {
-
+      try {
         localStorage.setItem(
-            "retirementUsedQuotes",
-            JSON.stringify(usedQuotes)
+          USED_QUOTES_KEY,
+          JSON.stringify(usedQuotes)
         );
 
         localStorage.setItem(
-            "retirementDailyQuote",
-            selected.id
+          QUOTE_STORAGE_KEY,
+          JSON.stringify({
+            date: today,
+            quote: selectedQuote
+          })
         );
+      } catch (error) {
+        console.warn('বাণী সংরক্ষণ করা যায়নি।', error);
+      }
 
-        localStorage.setItem(
-            "retirementQuoteDate",
-            today
-        );
-
+      return selectedQuote;
     }
 
-    catch (error) {
+    function updateDailyQuote() {
+      const today = getLocalDateKey();
+      let savedData = null;
 
-        console.warn(
-            "ব্রাউজারে বাণী সংরক্ষণ করা যায়নি।"
+      try {
+        savedData = JSON.parse(
+          localStorage.getItem(QUOTE_STORAGE_KEY)
         );
+      } catch (error) {
+        savedData = null;
+      }
 
+      // ২৪ ডিসেম্বর ২০২৬-এর পর আর নতুন বাণী নয়
+      if (today > QUOTE_END_DATE) {
+        const finalQuote = savedData
+          ? savedData.quote
+          : quotes[0];
+
+        document.getElementById('quoteText').textContent =
+          finalQuote.text;
+
+        document.getElementById('quoteSource').textContent =
+          finalQuote.source;
+
+        return;
+      }
+
+      const quote = getDailyQuote();
+
+      document.getElementById('quoteText').textContent =
+        quote.text;
+
+      document.getElementById('quoteSource').textContent =
+        quote.source;
     }
 
-    return selected;
+    // ফুটারে আজকের তারিখ
+    function updateTodayDate() {
+      const now = new Date();
 
-}
+      const options = {
+        weekday: 'long',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      };
 
+      const dateText = new Intl.DateTimeFormat(
+        'bn-BD',
+        options
+      ).format(now);
 
-/* =====================================================
-   DISPLAY DAILY QUOTE
-   ===================================================== */
+      document.getElementById('todayDate').textContent =
+        'আজকের তারিখ: ' + dateText;
+    }
 
-function updateDailyQuote() {
-
-    const quote = getDailyQuote();
-
-    document.getElementById("quoteText").textContent =
-        "“" + quote.text + "”";
-
-    document.getElementById("quoteReference").textContent =
-        quote.type + " — " + quote.reference;
-
-    document.getElementById("quoteDate").textContent =
-        "আজকের বাণী • " +
-        formatBanglaDate(new Date());
-
-}
-
-
-/* =====================================================
-   TODAY'S DATE
-   ===================================================== */
-
-function updateTodayDate() {
-
-    document.getElementById("todayDate").textContent =
-        "আজ " + formatBanglaDate(new Date());
-
-}
-
-
-/* =====================================================
-   INITIALIZE WEBSITE
-   ===================================================== */
-
-function updateWebsite() {
-
-    updateDailyTheme();
-
+    // প্রথমবার চালু
+    applyDailyTheme();
     updateCountdown();
-
+    updateDailyQuote();
     updateTodayDate();
 
-}
+    // প্রতি সেকেন্ডে কাউন্টডাউন আপডেট
+    setInterval(updateCountdown, 1000);
 
+    // প্রতি মিনিটে তারিখ ও থিম পরীক্ষা
+    setInterval(() => {
+      const currentDate = getLocalDateKey();
 
-/* =====================================================
-   START
-   ===================================================== */
+      if (currentDate !== window.lastCheckedDate) {
+        window.lastCheckedDate = currentDate;
+        applyDailyTheme();
+        updateDailyQuote();
+        updateTodayDate();
+      }
+    }, 60000);
 
-updateWebsite();
-
-updateDailyQuote();
-
-
-/* প্রতি সেকেন্ডে কাউন্টডাউন আপডেট */
-
-setInterval(
-    updateWebsite,
-    1000
-);
-
-
-/* প্রতি মিনিটে দৈনিক বাণীর তারিখ যাচাই */
-
-setInterval(
-    () => {
-
-        const today = getLocalDateKey();
-
-        const savedDate = localStorage.getItem(
-            "retirementQuoteDate"
-        );
-
-        if (today !== savedDate) {
-
-            updateDailyQuote();
-
-        }
-
-    },
-    60000
-);
-
-</script>
-
+    window.lastCheckedDate = getLocalDateKey();
+  </script>
 </body>
 </html>
